@@ -61,6 +61,13 @@ export class User {
   })
   passwordResetExpiresAt!: Date | null;
 
+  @Column({
+    type: 'timestamptz',
+    nullable: true,
+    select: false,
+  })
+  passwordChangedAt!: Date | null;
+
   @OneToMany(() => ProjectMember, (member) => member.user)
   projects!: ProjectMember[];
 

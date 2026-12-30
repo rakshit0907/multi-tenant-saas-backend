@@ -325,6 +325,8 @@ export class AuthService {
     user.passwordResetToken = null;
     user.passwordResetExpiresAt = null;
 
+    user.passwordChangedAt = new Date();
+
     await this.usersService.save(user);
 
     return {
