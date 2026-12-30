@@ -7,6 +7,7 @@ import { JwtModule } from '@nestjs/jwt';
 import { JwtStrategy } from './jwt.strategy';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { WorkspaceMember } from '../tenant/workspace-member.entity';
+import { User } from '../users/user.entity';
 import { ConfigService } from '@nestjs/config';
 import { ThrottlerModule } from '@nestjs/throttler';
 import { authThrottlerOptions } from './auth-throttler.config';
@@ -16,7 +17,7 @@ import { authThrottlerOptions } from './auth-throttler.config';
     UsersModule, // ✅ REQUIRED
     TenantModule,
     ThrottlerModule.forRoot(authThrottlerOptions),
-    TypeOrmModule.forFeature([WorkspaceMember]),
+    TypeOrmModule.forFeature([WorkspaceMember, User]),
     JwtModule.registerAsync({
       inject: [ConfigService],
       useFactory: (configService: ConfigService) => ({
