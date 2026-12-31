@@ -8,13 +8,9 @@ import {
 } from 'typeorm';
 import { Tenant } from './tenant.entity';
 import { User } from '../users/user.entity';
+import { WorkspaceRole } from './workspace-role.enum';
 
-export enum WorkspaceRole {
-  OWNER = 'OWNER',
-  ADMIN = 'ADMIN',
-  MEMBER = 'MEMBER',
-  GUEST = 'GUEST',
-}
+export { WorkspaceRole };
 
 @Entity()
 @Unique(['tenant', 'user'])

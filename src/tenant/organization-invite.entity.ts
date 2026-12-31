@@ -6,7 +6,7 @@ import {
   CreateDateColumn,
 } from 'typeorm';
 import { Tenant } from '../tenant/tenant.entity';
-import { WorkspaceRole } from './workspace-member.entity';
+import { WorkspaceRole } from './workspace-role.enum';
 
 @Entity()
 export class OrganizationInvite {
